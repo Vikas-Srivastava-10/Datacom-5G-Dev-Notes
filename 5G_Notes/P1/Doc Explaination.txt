@@ -1,0 +1,78 @@
+Perfect 👍
+Below is your fully detailed presentation content in continuous paragraphs (no one-liners, no bullet points).
+Each person has long, fluent paragraphs that you can directly speak in your presentation.
+
+All content is based on your uploaded document 
+
+test 3 final
+
+.
+
+✅ DETAILED PRESENTATION IN PARAGRAPH FORM (5 MEMBERS)
+
+Topic: ARQ Process in RLC Acknowledged Mode – 5G NR
+
+👤 PERSON 1: Introduction, Standards & RLC Architecture
+🎤 Script
+
+Good morning everyone. Today, our group is presenting a project on the ARQ Process in RLC Acknowledged Mode in 5G New Radio. This project is based on the official 3GPP standard TS 38.322, which defines how the Radio Link Control layer works in 5G networks. These standards are followed globally so that communication systems from different companies and countries can work together without compatibility issues. Our document also refers to TS 38.331, which explains how RRC configures these protocols. This shows that our project is based on real industrial specifications and not just theoretical concepts.
+
+In the 5G protocol stack, the RLC layer is part of Layer 2 and is positioned between the PDCP layer and the MAC layer. The PDCP layer performs functions such as data encryption, integrity protection, and header compression, while the MAC layer is responsible for scheduling and managing radio resources. The RLC layer acts as a bridge between these two layers and ensures that data is transferred smoothly and reliably. Without RLC, there would be no proper control over packet ordering and retransmission.
+
+The RLC layer operates in three modes: Transparent Mode, Unacknowledged Mode, and Acknowledged Mode. Transparent Mode does not add any header and is mainly used for simple broadcasting. Unacknowledged Mode provides limited reliability but does not support retransmission. Our project focuses on Acknowledged Mode because it provides full reliability using the ARQ mechanism. In this mode, every data packet is monitored and retransmitted if it is lost.
+
+An RLC Acknowledged Mode entity consists of two main parts: the transmitting entity and the receiving entity. The transmitting entity accepts data from the PDCP layer, stores it in buffers, converts it into PDUs, adds headers, and manages retransmissions. The receiving entity receives these PDUs, stores them, checks for duplicate packets, reorders them, reassembles segmented data, and sends STATUS reports back to the transmitter. This two-sided architecture ensures that data is delivered correctly and in sequence. Therefore, the RLC layer plays a critical role in maintaining reliability in 5G communication systems.
+
+👤 PERSON 2: ARQ Process Flow
+🎤 Script
+
+Now I will explain the complete working of the ARQ process in RLC Acknowledged Mode. The ARQ mechanism follows a well-defined sequence of operations that helps in detecting lost packets and ensuring their successful retransmission. This systematic flow makes the communication reliable even in noisy and unstable wireless environments.
+
+The process starts when the PDCP layer sends data units called SDUs to the RLC transmitter. These SDUs are stored in the transmission buffer until they are processed. This buffering is important because it prevents data loss when multiple packets arrive at the same time. After that, the RLC layer converts these SDUs into PDUs by adding different header fields such as the data control bit, poll bit, segmentation information, and sequence number. If the SDU size is larger than the available radio resources, it is divided into smaller segments before transmission.
+
+After PDU construction, the polling mechanism is applied. The poll bit is set under specific conditions such as when a certain number of PDUs are transmitted, when a certain amount of data is sent, or when the last PDU in the buffer is transmitted. The poll bit informs the receiver that it must send a STATUS report. This helps the transmitter know whether the data has been received successfully.
+
+Next, the PDUs are forwarded to the MAC layer and then transmitted over the physical channel. During this transmission, packets may be lost because of interference, weak signal strength, or mobility of the user. Even though HARQ at the lower layer may try to recover errors, some packets may still fail, and these are handled by ARQ.
+
+At the receiver side, the incoming PDUs are stored in the receive buffer. The receiver checks whether the packets are within the valid window and whether they are duplicates. It then updates internal state variables and prepares the data for delivery. However, the data is delivered to the PDCP layer only when all packets are received in correct sequence. If any sequence number is missing, delivery is paused until the missing packet arrives.
+
+When the poll bit is detected or when certain timers expire, the receiver generates a STATUS PDU. This STATUS report contains the ACK_SN, which indicates the next expected sequence number, and a list of missing packets called NACKs. This feedback is sent to the transmitter, which then removes acknowledged packets from its buffer and schedules the missing packets for retransmission. This cycle continues until all data is successfully delivered or the maximum retransmission limit is reached. In this way, the ARQ process ensures complete and reliable data delivery.
+
+👤 PERSON 3: C++ Implementation – Steps 1 to 3
+🎤 Script
+
+Now I will explain the first part of the C++ implementation used in this project. This simulation demonstrates how the ARQ mechanism works in a simplified software environment. It helps us understand the internal functioning of RLC AM without using real network equipment.
+
+In the first step, helper data structures are defined. These structures include PollBit, SDU, PDU, and STATUS. The PollBit represents whether feedback is requested. The SDU represents data coming from PDCP. The PDU represents the actual RLC packet that is transmitted. The STATUS structure represents the feedback message containing ACK and NACK information. These structures are designed to closely resemble real RLC data units used in practical systems.
+
+In the second step, the main data structures and buffers are initialized. These include the transmission buffer, receive buffer, and retransmission queue. A fixed channel model is also implemented in this step. In this model, specific packets such as SN 1 and SN 4 are always lost during the first transmission. This controlled packet loss ensures that the output remains consistent in every run, which is useful for demonstration and testing purposes. Various counters are also initialized to track the number of transmissions, receptions, polls, retransmissions, and deliveries.
+
+In the third step, SDUs are generated to simulate data arrival from PDCP. Each SDU is assigned a unique identification number and an increasing size. These SDUs are stored in a vector and then transferred to the RLC layer. During this step, messages are printed to show that SDUs are being submitted from PDCP to RLC. This part of the program represents the initial data preparation stage before actual transmission begins.
+
+👤 PERSON 4: C++ Implementation – Steps 4 and 5
+🎤 Script
+
+Now I will explain the core working part of the C++ simulation, which includes initial transmission, polling, STATUS generation, and retransmission. This part demonstrates how ARQ functions in real time.
+
+In the fourth step, each SDU is converted into a PDU by assigning a new sequence number and poll bit. These PDUs are stored in the transmission buffer. The channel model then determines whether a PDU is successfully delivered or lost. If a PDU is received correctly, it is stored in the receive buffer and delivered in sequence. If it is lost, it remains pending for retransmission. Whenever a PDU containing a poll bit is received, the receiver prepares to generate a STATUS report.
+
+In the fifth step, the receiver generates the STATUS PDU. It sets the ACK_SN value as the next expected sequence number and identifies missing packets by scanning the receive buffer. These missing sequence numbers are added to the NACK list and placed into the retransmission queue. The STATUS report is printed, and the total STATUS counter is increased.
+
+After this, the retransmission phase begins. The transmitter takes sequence numbers from the retransmission queue and retransmits the corresponding PDUs. Each retransmission increases the retransmission counter. These packets are assumed to be successfully delivered in the simulation. Once they are received, they are stored in the receive buffer and delivered in correct order. After all missing packets are received, an updated STATUS report is generated.
+
+Finally, the program prints statistical information such as the total number of transmitted packets, received packets, retransmissions, polls, and delivered SDUs. These statistics help evaluate the performance of the ARQ mechanism.
+
+👤 PERSON 5: Sample Output, Concepts, Compilation & Conclusion
+🎤 Script
+
+Now I will explain the final sections of the document, which include sample output, key concepts, compilation guide, and conclusion. These sections help in understanding the practical results and theoretical background of the project.
+
+The sample output shows a scenario where eight SDUs are transmitted. During the initial transmission, packets with sequence numbers 1 and 4 are lost. The receiver then generates a STATUS report with ACK_SN equal to 1 and NACK list containing 1 and 4. This indicates that packet 0 is received, but packets 1 and 4 are missing. After receiving this feedback, the transmitter retransmits these two packets. Once they are successfully received, the receiver delivers all packets in order and updates ACK_SN to 8. The statistics also show that two retransmissions were required and the channel error rate was 25 percent. This confirms that ARQ successfully recovered the lost packets.
+
+The key concepts section explains the difference between ARQ and HARQ. HARQ operates at the MAC and physical layers and provides fast error correction, but it has limited capability. ARQ operates at the RLC layer and provides systematic and reliable recovery through retransmission and feedback. Both mechanisms work together to improve communication quality.
+
+This section also explains sequence number management. In RLC Acknowledged Mode, two types of sequence numbers are used: 12-bit and 18-bit. The 12-bit sequence number ranges from 0 to 4095 and is used for normal traffic, while the 18-bit sequence number ranges from 0 to 262143 and is used for high data rate scenarios. Modular arithmetic is used to handle wrap-around, which ensures continuity even after reaching the maximum value.
+
+The compilation guide provides instructions for running the program on different operating systems using standard C++ compilers such as GCC and MSVC. Since only the standard library is used, no external dependencies are required. This makes the program easy to run on most systems.
+
+In conclusion, this project clearly demonstrates how the ARQ mechanism works in RLC Acknowledged Mode. It explains the complete process starting from SDU generation, PDU creation, channel loss, STATUS feedback, retransmission, and final delivery. The simulation proves that even in the presence of packet loss, reliable communication can be achieved. Therefore, this project provides both theoretical knowledge and practical understanding of reliability mechanisms in 5G networks.

@@ -1,0 +1,92 @@
+👤 Person 1 – Introduction & 5G Basics
+📌 Slide: Introduction
+
+Paragraph 1:
+In this project, we are studying an important concept of 5G networks called RLC ARQ. In today’s digital world, people depend heavily on the internet for daily activities such as online education, office meetings, video calling, online gaming, shopping, and entertainment. All these services require high-speed internet and very low delay. That is why 5G technology has become very important. It provides faster data rates, better connectivity, and improved user experience compared to previous generations like 4G.
+
+Paragraph 2:
+However, wireless communication is not always perfect. Sometimes signals become weak due to distance, weather conditions, or obstacles like buildings. Because of this, data packets may get lost, delayed, or corrupted while traveling from sender to receiver. When this happens, users may experience buffering, call drops, or slow downloads. To solve these problems, the RLC layer uses a special mechanism called ARQ, which detects missing packets and sends them again. This ensures that users receive complete and correct information.
+
+📌 Slide: 5G Protocol Stack
+
+Paragraph 1:
+The 5G network works using a layered structure called the protocol stack. Each layer has a specific function and responsibility. The PDCP layer handles security features like encryption and data compression. The RLC layer manages segmentation, reassembly, and error control. The MAC layer is responsible for scheduling and resource allocation. The PHY layer handles signal transmission using modulation and coding techniques.
+
+Paragraph 2:
+All these layers work together like parts of a machine. If any one layer does not work properly, the entire communication process gets affected. Among these layers, the RLC layer plays a very important role because it controls data reliability and order. Without RLC, data packets may arrive randomly or get lost, which can cause poor network performance and bad user experience.
+
+👤 Person 2 – RLC Layer & ARQ Concept
+📌 Slide: Introduction to RLC ARQ
+
+Paragraph 1:
+The Radio Link Control layer is placed between the PDCP and MAC layers. It acts as a middleman that controls how data is processed before transmission. When data comes from PDCP, RLC divides it into smaller packets and prepares it for wireless transmission. RLC works in three modes: Transparent Mode, Unacknowledged Mode, and Acknowledged Mode, each serving different communication needs.
+
+Paragraph 2:
+Among these three modes, ARQ is used only in Acknowledged Mode. In this mode, the receiver sends feedback messages to the sender to confirm whether data is received correctly or not. If any packet is missing, the sender is informed and sends that packet again. This continuous checking and resending process improves reliability and ensures error-free data delivery.
+
+📌 Slide: Key Highlights
+
+Paragraph 1:
+One of the main features of RLC ARQ is reliable data delivery. It makes sure that no important data is permanently lost. If any packet fails to reach the receiver, the system automatically arranges for retransmission. This helps maintain good quality of service, especially for real-time applications like video streaming and voice calls.
+
+Paragraph 2:
+Another important feature is flow control and in-order delivery. Flow control prevents the sender from sending too much data at once, which could overload the receiver. In-order delivery ensures that packets are arranged in the correct sequence before reaching the user. This is very important because wrong order can damage files and disturb multimedia applications.
+
+👤 Person 3 – Architecture & ARQ Process
+📌 Slide: RLC Architecture Overview
+
+Paragraph 1:
+This slide explains the position and structure of the RLC layer inside the 5G network. It shows how RLC is placed between PDCP and MAC layers. RLC receives data from PDCP, processes it, and sends it to MAC for wireless transmission. This makes RLC an important link in the communication chain.
+
+Paragraph 2:
+On the transmitter side, RLC performs packet creation, segmentation, polling, and retransmission management. On the receiver side, it checks for duplicate packets, arranges packets in sequence, and sends feedback reports. This two-sided operation helps maintain smooth and reliable communication.
+
+📌 Slide: ARQ Process Flow
+
+Paragraph 1:
+The ARQ process begins when PDCP sends data to RLC in the form of Service Data Units. RLC then divides this data into smaller units called Protocol Data Units. These PDUs are attached with headers containing important information such as sequence numbers and control flags.
+
+Paragraph 2:
+After transmission, the receiver stores incoming packets in a buffer and checks whether all packets are received correctly. If any packet is missing, the receiver sends a STATUS report back to the sender. Based on this feedback, the sender retransmits the missing packets. This process continues until all packets are successfully delivered.
+
+👤 Person 4 – C++ Implementation & Structures
+📌 Slide: C++ Implementation Overview
+
+Paragraph 1:
+In this project, the ARQ mechanism is implemented using C++ programming language. The goal is to simulate real network behavior in a controlled environment. Different classes and modules are created to represent the transmitter, receiver, and communication channel.
+
+Paragraph 2:
+The transmitter class handles sending data and managing retransmissions. The receiver class manages packet reception and feedback generation. The main simulation program controls timing, packet loss, and overall communication flow. This structure makes the program organized and easy to understand.
+
+📌 Slide: Key Data Structures
+
+Paragraph 1:
+Various data structures are used to represent different network elements. SDU represents original data received from PDCP. PDU represents divided data packets sent over the network. STATUS PDU contains acknowledgement and missing packet information.
+
+Paragraph 2:
+Sequence numbers help identify packet order. Poll bits request feedback from receiver. Retransmission counters record how many times a packet is resent. These elements help in tracking, controlling, and managing data flow efficiently.
+
+👤 Person 5 – Results, Advantages & Conclusion
+📌 Slide: Sample Output
+
+Paragraph 1:
+This slide shows the output of the simulation, which is divided into different phases such as data submission, initial transmission, feedback generation, and retransmission. These phases clearly demonstrate how ARQ works step by step.
+
+Paragraph 2:
+The statistics section shows important values like total packets sent, received packets, number of retransmissions, and error rate. By analyzing these values, we can evaluate how effective the ARQ mechanism is in improving reliability.
+
+📌 Slide: Advantages and Limitations
+
+Paragraph 1:
+One major advantage of this system is that it ensures reliable communication even in poor network conditions. It follows 3GPP standards and can be easily modified for experiments and learning purposes.
+
+Paragraph 2:
+However, this simulation has some limitations. It does not use real-time timers. HARQ is not included. Also, graphical visualization is not provided. These features can be added in future improvements.
+
+📌 Slide: Key Takeaways & Conclusion
+
+Paragraph 1:
+This project clearly shows how ARQ helps in detecting and correcting transmission errors in 5G networks. Polling and feedback mechanisms play a key role in maintaining communication quality.
+
+Paragraph 2:
+Overall, this implementation follows the 3GPP TS 38.322 standard and helps students understand real-world telecom systems. It improves technical knowledge and prepares learners for careers in networking and communication fields.

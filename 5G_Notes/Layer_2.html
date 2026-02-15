@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Layer 2: RAN Layer - 5G Learning System</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Segoe UI,Tahoma;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;padding:20px}
+.container{max-width:1400px;margin:auto}
+.card{background:white;padding:35px;border-radius:18px;margin-bottom:35px;box-shadow:0 15px 35px rgba(0,0,0,0.2);border-left:7px solid #4facfe;transition:0.4s}
+.card:hover{transform:translateX(10px)}
+.title{font-size:2.3em;font-weight:bold;background:linear-gradient(135deg,#4facfe,#00f2fe);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.fullform{color:#666;font-style:italic;margin:10px 0 20px 0;font-size:1.2em}
+.desc h4{margin:20px 0 8px;font-size:1.3em}
+.desc p{line-height:1.9;color:#555;margin-bottom:12px}
+.hinglish{background:linear-gradient(135deg,#e3f2fd,#f3e5f5);padding:20px;border-radius:12px;border-left:5px solid #2196F3;margin-top:15px}
+.hinglish strong{color:#1976D2;display:block;margin-bottom:8px}
+.arch{margin-top:25px;border:2px dashed #4facfe;padding:20px;border-radius:12px;text-align:center}
+.flow{display:flex;justify-content:space-around;align-items:center;margin-top:15px}
+.node{background:#4facfe;color:white;padding:10px 18px;border-radius:10px;animation:pulse 2s infinite}
+.arrow{font-size:1.5em}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.btn{margin-top:15px;padding:8px 16px;border:none;border-radius:6px;background:#764ba2;color:white;cursor:pointer}
+.hidden{display:none}
+header{text-align:center;background:linear-gradient(135deg,#4facfe,#00f2fe);padding:40px;border-radius:18px;color:white;margin-bottom:40px}
+header h1{font-size:3em}
+header p{font-size:1.3em}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<h1>2️⃣ RAN Layer 📡</h1>
+<p>Radio Access Network – Tower, Signal & Wireless Control</p>
+</header>
+
+<!-- RAN -->
+<div class="card">
+<div class="title">RAN</div>
+<div class="fullform">Radio Access Network</div>
+<div class="desc">
+<h4>📖 English Definition</h4>
+<p>RAN is the wireless part of the 5G network that connects your mobile phone to the core network using radio signals. It contains towers, antennas, base stations, and control units. RAN decides how much signal you get, when you can send data, and how fast your internet works. It also manages handovers when you move from one area to another.</p>
+
+<h4>🌍 Real Life Example</h4>
+<p>When you watch YouTube while travelling in a bus, your phone keeps switching between towers. RAN manages this switching so that your video does not stop.</p>
+
+<div class="hinglish">
+<strong>🇮🇳 Hinglish</strong>
+<p>RAN wo system hai jo mobile ko tower ke through network se jodta hai. Jab aap gaadi me travel karte hue net use karte ho aur video nahi rukta, wo RAN ki wajah se hota hai.</p>
+</div>
+
+<div class="arch">
+<b>Architecture</b>
+<div class="flow">
+<div class="node">📱 UE</div>
+<div class="arrow">➡️</div>
+<div class="node">📡 gNB</div>
+<div class="arrow">➡️</div>
+<div class="node">🌐 Core</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- gNB -->
+<div class="card">
+<div class="title">gNB</div>
+<div class="fullform">Next Generation NodeB</div>
+<div class="desc">
+<h4>📖 English Definition</h4>
+<p>gNB is the 5G base station (tower) that directly talks to your phone. It sends and receives signals, controls speed, and applies beamforming. It also connects RAN to the core network.</p>
+
+<h4>🌍 Real Life Example</h4>
+<p>The tower you see on buildings is gNB. When you open Instagram, data first goes to this tower.</p>
+
+<div class="hinglish">
+<strong>🇮🇳 Hinglish</strong>
+<p>gNB matlab 5G ka mobile tower. Aapka phone sabse pehle isi se baat karta hai.</p>
+</div>
+
+<div class="arch">
+<b>Split Architecture</b>
+<div class="flow">
+<div class="node">RU</div>
+<div class="arrow">➡️</div>
+<div class="node">DU</div>
+<div class="arrow">➡️</div>
+<div class="node">CU</div>
+</div>
+<button class="btn" onclick="toggle('gflow')">Show Data Flow</button>
+<p id="gflow" class="hidden">Signal → RU → DU → CU → Core</p>
+</div>
+</div>
+</div>
+
+<!-- RU -->
+<div class="card">
+<div class="title">RU</div>
+<div class="fullform">Radio Unit</div>
+<div class="desc">
+<h4>📖 English Definition</h4>
+<p>RU is responsible for converting digital data into radio waves and sending them through antennas. It is closest to the user.</p>
+
+<h4>🌍 Real Life Example</h4>
+<p>When you talk on phone, your voice becomes radio waves in RU.</p>
+
+<div class="hinglish">
+<strong>🇮🇳 Hinglish</strong>
+<p>RU signal ko hawa me convert karta hai.</p>
+</div>
+</div>
+</div>
+
+<!-- DU -->
+<div class="card">
+<div class="title">DU</div>
+<div class="fullform">Distributed Unit</div>
+<div class="desc">
+<h4>📖 English Definition</h4>
+<p>DU handles fast processing like scheduling, timing, and MAC layer work. It decides which user sends data first.</p>
+
+<h4>🌍 Real Life Example</h4>
+<p>In a crowded area, DU decides whose phone gets signal first.</p>
+
+<div class="hinglish">
+<strong>🇮🇳 Hinglish</strong>
+<p>DU traffic police ki tarah kaam karta hai.</p>
+</div>
+</div>
+</div>
+
+<!-- CU -->
+<div class="card">
+<div class="title">CU</div>
+<div class="fullform">Central Unit</div>
+<div class="desc">
+<h4>📖 English Definition</h4>
+<p>CU controls mobility, sessions, and higher protocols like PDCP and RRC. It manages handover.</p>
+
+<h4>🌍 Real Life Example</h4>
+<p>When you move to another area and call continues, CU manages it.</p>
+
+<div class="hinglish">
+<strong>🇮🇳 Hinglish</strong>
+<p>CU boss ki tarah sab control karta hai.</p>
+</div>
+</div>
+</div>
+
+<!-- Beamforming -->
+<div class="card">
+<div class="title">Beamforming</div>
+<div class="fullform">Directional Signal Technology</div>
+<div class="desc">
+<h4>📖 English Definition</h4>
+<p>Beamforming sends focused signals toward users instead of spreading everywhere. It improves speed and saves power.</p>
+
+<h4>🌍 Real Life Example</h4>
+<p>Like torch light focusing on one person.</p>
+
+<div class="hinglish">
+<strong>🇮🇳 Hinglish</strong>
+<p>Signal sirf user ki taraf bhejna = Beamforming.</p>
+</div>
+
+<div class="arch">
+<div class="flow">
+<div class="node">Tower</div>
+<div class="arrow">➡️➡️➡️</div>
+<div class="node">User</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+function toggle(id){
+let el=document.getElementById(id);
+el.classList.toggle('hidden');
+}
+</script>
+</body>
+</html>
